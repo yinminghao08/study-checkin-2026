@@ -1,0 +1,3098 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>二十一日深耕筑基 · 晚自习打卡</title>
+  <style>
+    :root {
+      --paper: #F2F9FF;
+      --sheet: #FFFFFF;
+      --sky-wash: #D9F1FF;
+      --sky-mist: #8ED4FF;
+      --sky-azure: #2E9DF7;
+      --sky-azure-hover: #1E8CE8;
+      --ink-navy: #123B72;
+      --ink-slate: #527096;
+      --line-soft: #C6E5FB;
+      --line-faint: #DCEFFA;
+      --rest-bg: #EAF6FF;
+      --done-fg: #157A66;
+      --done-bg: #E4F7F2;
+      --warn-fg: #B36812;
+      --warn-bg: #FFF6E5;
+      --danger-fg: #B43E3E;
+      --danger-bg: #FDEFEF;
+      --ok-fg: #1769AA;
+      --ok-bg: #E6F5FF;
+      --gold: #E8A317;
+      --gold-soft: #FFF4D6;
+      --font-sans: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+      --font-num: "DIN Alternate", "Bahnschrift", "Segoe UI Variable", "SF Pro Display", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink-navy);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 12% 4%, rgba(142, 212, 255, 0.34) 0%, rgba(242, 249, 255, 0) 42%),
+        radial-gradient(circle at 90% 96%, rgba(142, 212, 255, 0.25) 0%, rgba(242, 249, 255, 0) 38%),
+        linear-gradient(to right, rgba(46, 157, 247, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(46, 157, 247, 0.065) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+      line-height: 1.5;
+      padding: 14px 16px 18px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle poster backdrop decorations */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-decor svg {
+      position: absolute;
+      display: block;
+    }
+
+    .bg-swoop {
+      top: -18px;
+      left: -24px;
+      width: 240px;
+      height: 140px;
+      opacity: 0.9;
+    }
+
+    .bg-cloud-right {
+      top: 46px;
+      right: -14px;
+      width: 148px;
+      height: 82px;
+      opacity: 0.72;
+    }
+
+    .bg-stars {
+      top: 18px;
+      right: 36px;
+      width: 120px;
+      height: 100px;
+      opacity: 0.85;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Main Poster Drafting Sheet */
+    .sheet {
+      background: var(--sheet);
+      border: 1.75px solid var(--ink-navy);
+      border-radius: 24px;
+      box-shadow: 0 0 0 6px var(--sky-wash), 0 18px 42px -24px rgba(18, 59, 114, 0.16);
+      padding: 16px 22px 14px;
+    }
+
+    /* Header */
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--line-faint);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-motif {
+      width: 62px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1.32rem, 2.5vw, 1.72rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--ink-navy);
+      line-height: 1.18;
+    }
+
+    .brand-sub {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--ink-slate);
+      font-weight: 500;
+    }
+
+    .class-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--sky-wash);
+      border: 1px solid #A8DBFC;
+      color: var(--ink-navy);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-today {
+      appearance: none;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--ink-navy);
+      background: var(--sky-azure);
+      color: #FFFFFF;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink-navy);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-today:hover:not(:disabled) {
+      background: var(--sky-azure-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 var(--ink-navy);
+    }
+
+    .btn-today:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink-navy);
+    }
+
+    .btn-today.is-checked {
+      background: var(--done-bg);
+      color: var(--ink-navy);
+    }
+
+    .btn-today.is-checked:hover:not(:disabled) {
+      background: #D4F1EA;
+    }
+
+    .btn-today:disabled {
+      background: #EFF7FD;
+      color: var(--ink-slate);
+      border-color: #B9DBF5;
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .btn-today-date {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-today.is-checked .btn-today-date {
+      background: rgba(18, 59, 114, 0.08);
+      color: var(--ink-navy);
+    }
+
+    .btn-today:disabled .btn-today-date {
+      background: rgba(82, 112, 150, 0.12);
+    }
+
+    .btn-replay {
+      appearance: none;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink-navy);
+      background: var(--gold-soft);
+      color: var(--ink-navy);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-replay:hover {
+      background: #FFEBBA;
+      transform: translateY(-1px);
+    }
+
+    .btn-replay[hidden] {
+      display: none !important;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--ink-navy);
+      outline-offset: 2px;
+    }
+
+    /* 21-Slot Milestone Gauge */
+    .gauge-section {
+      padding: 11px 0 10px;
+    }
+
+    .gauge-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+    }
+
+    .gauge-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gauge-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .gauge-fraction {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink-navy);
+    }
+
+    .gauge-fraction span {
+      color: var(--ink-slate);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .extra-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--done-bg);
+      color: var(--done-fg);
+      border: 1px solid #A8DEC9;
+    }
+
+    .extra-chip[hidden] {
+      display: none !important;
+    }
+
+    .gauge-track {
+      display: grid;
+      grid-template-columns: repeat(21, minmax(0, 1fr));
+      gap: 5px;
+      padding: 6px;
+      border-radius: 12px;
+      background: #F3FAFF;
+      border: 1px solid var(--line-soft);
+    }
+
+    .gauge-slot {
+      height: 20px;
+      border-radius: 5px;
+      background: #FFFFFF;
+      border: 1.25px solid #BFE0F8;
+      position: relative;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .gauge-slot.is-milestone {
+      border-color: #8FCBF5;
+    }
+
+    .gauge-slot.is-filled {
+      background: linear-gradient(180deg, #4FB0FF 0%, var(--sky-azure) 100%);
+      border-color: var(--ink-navy);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .gauge-slot.is-cap-done {
+      background: linear-gradient(180deg, #32B89A 0%, #168F75 100%);
+      border-color: var(--ink-navy);
+    }
+
+    .gauge-slot.is-pop {
+      animation: slotPop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    @keyframes slotPop {
+      0% { transform: scale(0.84); }
+      60% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .gauge-markers {
+      display: grid;
+      grid-template-columns: repeat(21, minmax(0, 1fr));
+      gap: 5px;
+      padding: 4px 6px 0;
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 0.72rem;
+      color: var(--ink-slate);
+      font-weight: 600;
+    }
+
+    .gauge-mark {
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .gauge-mark-7 { grid-column: 7; }
+    .gauge-mark-14 { grid-column: 14; }
+    .gauge-mark-21 {
+      grid-column: 20 / 22;
+      text-align: right;
+      color: var(--ink-navy);
+      font-weight: 700;
+    }
+
+    /* Unified 6-Stat Ledger Strip */
+    .ledger {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border: 1.5px solid var(--line-soft);
+      border-radius: 16px;
+      background: #FAFDFF;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .stat-cell {
+      padding: 11px 12px 10px;
+      border-right: 1px solid var(--line-faint);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .stat-cell:last-child {
+      border-right: none;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--ink-slate);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .stat-value {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--ink-navy);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .stat-value .unit {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-slate);
+      margin-left: 2px;
+    }
+
+    .stat-sub {
+      font-size: 0.74rem;
+      color: var(--ink-slate);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .status-pill.tone-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .status-pill.tone-done { background: var(--done-bg); color: var(--done-fg); }
+    .status-pill.tone-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .status-pill.tone-danger { background: var(--danger-bg); color: var(--danger-fg); }
+
+    /* Calendar Area */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .cal-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cal-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink-navy);
+    }
+
+    .cal-range {
+      font-size: 0.82rem;
+      color: var(--ink-slate);
+      font-weight: 600;
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.77rem;
+      color: var(--ink-slate);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .swatch-checked {
+      background: var(--sky-azure);
+      border: 1.25px solid var(--ink-navy);
+    }
+
+    .swatch-open {
+      background: #FFFFFF;
+      border: 1.25px solid #A8D4F5;
+    }
+
+    .swatch-today {
+      background: #FFFFFF;
+      border: 1.75px solid var(--ink-navy);
+      box-shadow: 0 0 0 2px #CBEBFF;
+    }
+
+    .swatch-rest {
+      background: repeating-linear-gradient(-45deg, #EAF6FF, #EAF6FF 3px, #D8EEFD 3px, #D8EEFD 6px);
+      border: 1px solid #B6DCF8;
+    }
+
+    .swatch-future {
+      background: #F6FBFF;
+      border: 1px dashed #CEE4F6;
+    }
+
+    .calendar-frame {
+      border: 1.5px solid var(--line-soft);
+      border-radius: 16px;
+      padding: 8px;
+      background: #F9FCFF;
+    }
+
+    .weekday-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .weekday-head {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-slate);
+      padding: 4px 2px;
+      border-radius: 8px;
+    }
+
+    .weekday-head.is-rest-col {
+      background: var(--rest-bg);
+      color: #5C83AA;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .day-cell {
+      position: relative;
+      min-height: 46px;
+      border-radius: 12px;
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: stretch;
+      font-family: inherit;
+      text-align: left;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button.day-cell {
+      appearance: none;
+      cursor: pointer;
+    }
+
+    .day-cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .day-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .month-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--sky-wash);
+      color: var(--ink-navy);
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .today-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--ink-navy);
+      color: #FFFFFF;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .day-cell-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 16px;
+    }
+
+    .day-state-text {
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .check-stamp {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Study Day: Unchecked Past */
+    .day-cell.is-open {
+      background: #FFFFFF;
+      border: 1.25px solid #B7DDF8;
+      color: var(--ink-navy);
+    }
+
+    .day-cell.is-open .day-state-text {
+      color: #7D99B8;
+    }
+
+    .day-cell.is-open:hover {
+      border-color: var(--sky-azure);
+      background: #F1F9FF;
+      transform: translateY(-1px);
+    }
+
+    /* Study Day: Checked */
+    .day-cell.is-checked {
+      background: linear-gradient(180deg, #3FA9FF 0%, var(--sky-azure) 100%);
+      border: 1.5px solid var(--ink-navy);
+      box-shadow: 0 2px 0 var(--ink-navy);
+      color: #FFFFFF;
+    }
+
+    .day-cell.is-checked .month-tag {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    .day-cell.is-checked .today-tag {
+      background: #FFFFFF;
+      color: var(--ink-navy);
+    }
+
+    .day-cell.is-checked .day-state-text {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .day-cell.is-checked:hover {
+      background: linear-gradient(180deg, #2D9CF7 0%, var(--sky-azure-hover) 100%);
+      transform: translateY(-1px);
+    }
+
+    .day-cell.is-just-toggled {
+      animation: stampPop 0.28s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    /* Today Highlight (when unchecked) */
+    .day-cell.is-today.is-open {
+      border: 2px solid var(--ink-navy);
+      box-shadow: 0 0 0 3px #CBEBFF;
+      background: #FFFFFF;
+    }
+
+    /* Future Locked Study Day */
+    .day-cell.is-future {
+      background: #F6FBFF;
+      border: 1px dashed #CEE4F6;
+      color: #92ADC9;
+      cursor: not-allowed;
+    }
+
+    .day-cell.is-future .month-tag {
+      background: #E7F3FC;
+      color: #7E9BBB;
+    }
+
+    .day-cell.is-future .day-state-text {
+      color: #A4BDD6;
+    }
+
+    /* Fri / Sat Rest Day */
+    .day-cell.is-rest {
+      background: repeating-linear-gradient(
+        -45deg,
+        #EAF6FF,
+        #EAF6FF 6px,
+        #E0F1FE 6px,
+        #E0F1FE 12px
+      );
+      border: 1px solid #C6E4FA;
+      color: #6F94B8;
+      cursor: default;
+    }
+
+    .day-cell.is-rest .day-state-text {
+      color: #6B92B8;
+      font-weight: 700;
+    }
+
+    /* Trailing Out-of-Campaign Empty Slots */
+    .day-cell.is-blank {
+      background: #F1F8FE;
+      border: 1px solid #E4F2FC;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    /* Poster Footer Capsule */
+    .sheet-footer {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #E2F4FF 0%, #D3EEFF 100%);
+      border: 1px solid #B2E0FC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+      flex-wrap: wrap;
+    }
+
+    .rules-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-navy);
+    }
+
+    .rules-line span {
+      padding: 0 10px;
+      border-right: 1px solid #96C9EC;
+    }
+
+    .rules-line span:first-child {
+      padding-left: 0;
+    }
+
+    .rules-line span:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--ink-slate);
+      font-weight: 600;
+    }
+
+    .motto {
+      color: var(--ink-navy);
+      font-weight: 700;
+    }
+
+    .storage-note.is-warning {
+      color: var(--warn-fg);
+    }
+
+    .sync-pill-btn {
+      appearance: none;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.25px solid #96C9EC;
+      background: #FFFFFF;
+      color: var(--ink-navy);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sync-pill-btn:hover {
+      background: #F0F9FF;
+      border-color: var(--ink-navy);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9BB7D4;
+      flex-shrink: 0;
+    }
+
+    .sync-pill-btn.is-synced .sync-dot {
+      background: #157A66;
+    }
+
+    .sync-pill-btn.is-syncing .sync-dot {
+      background: var(--sky-azure);
+    }
+
+    .sync-pill-btn.is-error .sync-dot {
+      background: var(--danger-fg);
+    }
+
+    /* Sync Settings Modal */
+    .sync-modal[hidden] {
+      display: none !important;
+    }
+
+    .sync-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(232, 246, 255, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .sync-card {
+      width: min(470px, 100%);
+      background: #FFFFFF;
+      border: 1.75px solid var(--ink-navy);
+      border-radius: 22px;
+      box-shadow: 0 0 0 5px var(--sky-wash), 0 20px 44px -18px rgba(18, 59, 114, 0.24);
+      padding: 18px 20px;
+    }
+
+    .sync-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sync-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink-navy);
+    }
+
+    .sync-desc {
+      margin: 0 0 12px;
+      font-size: 0.83rem;
+      color: var(--ink-slate);
+      line-height: 1.55;
+    }
+
+    .sync-helper-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ok-fg);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: #EEF8FF;
+      border: 1px solid #B7E0FA;
+      margin-bottom: 14px;
+    }
+
+    .sync-helper-link:hover {
+      background: var(--sky-wash);
+      border-color: var(--ink-navy);
+    }
+
+    .sync-field {
+      margin-bottom: 11px;
+    }
+
+    .sync-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      margin-bottom: 4px;
+    }
+
+    .sync-field input {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1.25px solid #B6DCF8;
+      background: #F9FCFF;
+      color: var(--ink-navy);
+      font-family: var(--font-num);
+      font-size: 0.86rem;
+    }
+
+    .sync-field input:focus {
+      outline: none;
+      border-color: var(--sky-azure);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px #D9F1FF;
+    }
+
+    .sync-modal-status {
+      min-height: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-slate);
+      margin-bottom: 12px;
+    }
+
+    .sync-modal-status.is-ok { color: var(--done-fg); }
+    .sync-modal-status.is-err { color: var(--danger-fg); }
+
+    .sync-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-danger-ghost {
+      appearance: none;
+      font-family: inherit;
+      margin-right: auto;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #F0BABA;
+      background: #FFF6F6;
+      color: var(--danger-fg);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger-ghost:hover {
+      background: #FDE9E9;
+    }
+
+    .btn-danger-ghost[hidden],
+    .btn-secondary[hidden] {
+      display: none !important;
+    }
+
+    /* Secret Celebration Overlay (hidden until unlocked at 21) */
+    .celebration-overlay[hidden] {
+      display: none !important;
+    }
+
+    .celebration-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(232, 246, 255, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+      animation: overlayFade 0.24s ease-out;
+    }
+
+    @keyframes overlayFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cert-card {
+      position: relative;
+      z-index: 1;
+      width: min(560px, 100%);
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 2px solid var(--ink-navy);
+      border-radius: 24px;
+      box-shadow: 0 0 0 6px #D9F1FF, 0 24px 56px -18px rgba(18, 59, 114, 0.28);
+      padding: 18px 22px 20px;
+      animation: cardEnter 0.34s cubic-bezier(0.22, 1.2, 0.36, 1);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .cert-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cert-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-navy);
+      background: var(--sky-wash);
+      border: 1px solid #A8DBFC;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .cert-top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-pill-btn {
+      appearance: none;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.25px solid #A8D4F5;
+      background: #F4FAFF;
+      color: var(--ink-navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-pill-btn:hover {
+      background: var(--sky-wash);
+      border-color: var(--ink-navy);
+    }
+
+    .close-x-btn {
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1.25px solid #A8D4F5;
+      background: #F4FAFF;
+      color: var(--ink-navy);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-x-btn:hover {
+      background: var(--sky-wash);
+      border-color: var(--ink-navy);
+    }
+
+    .wave-stage {
+      border: 1.25px solid var(--line-soft);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #F4FAFF 0%, #FFFFFF 100%);
+      padding: 8px 10px 6px;
+      margin-bottom: 12px;
+    }
+
+    .wave-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-slate);
+      margin-bottom: 4px;
+    }
+
+    .wave-meta strong {
+      color: var(--ink-navy);
+    }
+
+    .wave-canvas {
+      display: block;
+      width: 100%;
+      height: 54px;
+    }
+
+    .cert-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .cert-desk-svg {
+      width: 112px;
+      height: 92px;
+      flex-shrink: 0;
+    }
+
+    .lamp-glow {
+      opacity: 0.3;
+      transition: opacity 0.35s ease, fill 0.35s ease;
+    }
+
+    .cert-card.is-stamped .lamp-glow {
+      opacity: 0.9;
+      fill: #FFE08A;
+    }
+
+    .cert-title {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--ink-navy);
+      line-height: 1.2;
+    }
+
+    .cert-subtitle {
+      margin: 5px 0 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ok-fg);
+    }
+
+    .cert-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1.25px solid var(--line-soft);
+      border-radius: 14px;
+      background: #F7FBFF;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .cert-stat {
+      padding: 9px 10px;
+      border-right: 1px solid var(--line-faint);
+      text-align: center;
+    }
+
+    .cert-stat:last-child {
+      border-right: none;
+    }
+
+    .cert-stat-k {
+      font-size: 0.74rem;
+      color: var(--ink-slate);
+      font-weight: 600;
+    }
+
+    .cert-stat-v {
+      margin-top: 2px;
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink-navy);
+    }
+
+    /* Interactive Stamp Zone */
+    .stamp-zone {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1.5px dashed #8AC8F5;
+      background: #F6FBFF;
+      margin-bottom: 12px;
+      transition: background-color 0.25s ease, border-style 0.25s ease, border-color 0.25s ease;
+    }
+
+    .cert-card.is-stamped .stamp-zone {
+      border-style: solid;
+      border-color: #9BD4BE;
+      background: #EFFBF7;
+    }
+
+    .stamp-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stamp-copy-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink-navy);
+    }
+
+    .stamp-copy-desc {
+      margin-top: 3px;
+      font-size: 0.8rem;
+      color: var(--ink-slate);
+      font-weight: 500;
+    }
+
+    .btn-stamp {
+      appearance: none;
+      font-family: inherit;
+      flex-shrink: 0;
+      padding: 10px 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--ink-navy);
+      background: var(--sky-azure);
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink-navy);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-stamp:hover {
+      background: var(--sky-azure-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-stamp:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink-navy);
+    }
+
+    .seal-badge {
+      flex-shrink: 0;
+      width: 92px;
+      height: 92px;
+      transform: rotate(-11deg);
+      animation: sealDrop 0.42s cubic-bezier(0.2, 1.45, 0.35, 1);
+    }
+
+    .seal-badge[hidden],
+    .btn-stamp[hidden] {
+      display: none !important;
+    }
+
+    @keyframes sealDrop {
+      0% { opacity: 0; transform: rotate(-22deg) scale(1.7); }
+      65% { opacity: 1; transform: rotate(-9deg) scale(0.94); }
+      100% { opacity: 1; transform: rotate(-11deg) scale(1); }
+    }
+
+    /* Interactive Morse Ribbon */
+    .morse-box {
+      border-radius: 14px;
+      border: 1px solid var(--line-soft);
+      background: #F4FAFF;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .morse-btn {
+      appearance: none;
+      font-family: inherit;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink-navy);
+    }
+
+    .morse-pattern {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .m-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sky-azure);
+    }
+
+    .m-dash {
+      width: 15px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--ink-navy);
+    }
+
+    .m-gap {
+      width: 8px;
+      height: 6px;
+    }
+
+    .morse-hint {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ok-fg);
+      flex-shrink: 0;
+    }
+
+    .morse-decoded {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #B9DDF7;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-navy);
+      line-height: 1.45;
+    }
+
+    .morse-decoded[hidden] {
+      display: none !important;
+    }
+
+    .cert-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      font-family: inherit;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #9ECEF4;
+      background: #F4FAFF;
+      color: var(--ink-navy);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--sky-wash);
+      border-color: var(--ink-navy);
+    }
+
+    .btn-primary {
+      appearance: none;
+      font-family: inherit;
+      padding: 9px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ink-navy);
+      background: var(--sky-azure);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--ink-navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--sky-azure-hover);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 860px) {
+      .ledger {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .stat-cell:nth-child(3n) {
+        border-right: none;
+      }
+
+      .stat-cell:nth-child(-n+3) {
+        border-bottom: 1px solid var(--line-faint);
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px 8px 20px;
+      }
+
+      .sheet {
+        border-radius: 18px;
+        box-shadow: 0 0 0 4px var(--sky-wash), 0 14px 32px -20px rgba(18, 59, 114, 0.16);
+        padding: 15px 12px 14px;
+      }
+
+      .brand-motif {
+        width: 50px;
+        height: 44px;
+      }
+
+      .header-actions {
+        width: 100%;
+      }
+
+      .btn-today {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .gauge-track {
+        gap: 3px;
+        padding: 4px;
+      }
+
+      .gauge-slot {
+        height: 16px;
+        border-radius: 3px;
+      }
+
+      .gauge-markers {
+        gap: 3px;
+        padding: 3px 4px 0;
+        font-size: 0.66rem;
+      }
+
+      .ledger {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stat-cell {
+        border-right: 1px solid var(--line-faint);
+        border-bottom: 1px solid var(--line-faint);
+        padding: 9px 10px;
+      }
+
+      .stat-cell:nth-child(2n) {
+        border-right: none;
+      }
+
+      .stat-cell:nth-child(3n) {
+        border-right: 1px solid var(--line-faint);
+      }
+
+      .stat-cell:nth-child(2n) {
+        border-right: none;
+      }
+
+      .stat-cell:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+
+      .calendar-frame {
+        padding: 6px;
+      }
+
+      .weekday-row,
+      .calendar-grid {
+        gap: 4px;
+      }
+
+      .day-cell {
+        min-height: 46px;
+        padding: 4px 3px;
+        border-radius: 10px;
+      }
+
+      .day-cell-top {
+        gap: 2px;
+      }
+
+      .day-num {
+        font-size: 0.82rem;
+      }
+
+      .month-tag,
+      .today-tag {
+        font-size: 0.52rem;
+        padding: 1px 2.5px;
+      }
+
+      .day-state-text {
+        font-size: 0.62rem;
+      }
+
+      .check-stamp {
+        width: 14px;
+        height: 14px;
+      }
+
+      .rules-line span {
+        padding: 0 7px;
+        font-size: 0.76rem;
+      }
+
+      .cert-card {
+        padding: 15px 15px 16px;
+      }
+
+      .cert-hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+
+      .stamp-zone {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Quiet Poster Edge Decorations -->
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="bg-swoop" viewBox="0 0 240 140" fill="none">
+      <path d="M0 0H210C172 68 95 104 0 112V0Z" fill="#7AC8FF" fill-opacity="0.34" />
+      <path d="M28 18L56 12L49 34L22 39Z" fill="#FFFFFF" stroke="#123B72" stroke-opacity="0.16" stroke-width="1.2" />
+    </svg>
+    <svg class="bg-cloud-right" viewBox="0 0 148 82" fill="none">
+      <path d="M36 62H124C135 62 143 54 143 44C143 34 135 26 125 26C122 14 111 6 98 6C83 6 71 16 68 30C64 28 60 27 55 27C41 27 30 37 30 50C30 54 32 59 36 62Z" fill="#8ED4FF" fill-opacity="0.38" />
+    </svg>
+    <svg class="bg-stars" viewBox="0 0 120 100" fill="none">
+      <path d="M88 12L91 21L100 24L91 27L88 36L85 27L76 24L85 21Z" fill="#2E9DF7" fill-opacity="0.48" />
+      <path d="M44 26L46 31L51 33L46 35L44 40L42 35L37 33L42 31Z" fill="#8ED4FF" />
+      <path d="M102 64L104 70L110 72L104 74L102 80L100 74L94 72L100 70Z" fill="#2E9DF7" fill-opacity="0.35" />
+    </svg>
+  </div>
+
+  <main class="page-wrap">
+    <section class="sheet" aria-label="二十一日深耕筑基晚自习打卡板">
+      <!-- Header -->
+      <header class="sheet-header">
+        <div class="brand">
+          <!-- Poster-inspired Study Desk & Calendar Line-Art Motif -->
+          <svg class="brand-motif" viewBox="0 0 68 58" fill="none" aria-hidden="true">
+            <!-- Desk surface -->
+            <path d="M4 49H64" stroke="#123B72" stroke-width="1.75" stroke-linecap="round" />
+            <!-- Flip calendar -->
+            <rect x="7" y="18" width="28" height="27" rx="4" fill="#FFFFFF" stroke="#123B72" stroke-width="1.6" />
+            <path d="M7 26H35" stroke="#123B72" stroke-width="1.4" />
+            <rect x="8.2" y="19.2" width="25.6" height="6.5" rx="2.5" fill="#9EDBFF" />
+            <path d="M13 15V20M21 15V20M29 15V20" stroke="#123B72" stroke-width="1.6" stroke-linecap="round" />
+            <text x="21" y="39" text-anchor="middle" fill="#123B72" font-size="9.5" font-weight="800" font-family="sans-serif">11.23</text>
+            <!-- Desk lamp -->
+            <path d="M44 49H59" stroke="#123B72" stroke-width="1.75" stroke-linecap="round" />
+            <path d="M52 49V35L44 21" stroke="#123B72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M36 22C38 15 46 13 52 17L47 26L36 22Z" fill="#9EDBFF" stroke="#123B72" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M37 25L32 33M43 27L41 35" stroke="#2E9DF7" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="2 2" />
+            <!-- Tiny poster star -->
+            <path d="M58 9L59.4 13L63.5 14.4L59.4 15.8L58 19.8L56.6 15.8L52.5 14.4L56.6 13Z" fill="#2E9DF7" />
+          </svg>
+          <div class="brand-text">
+            <h1>二十一日深耕筑基</h1>
+            <div class="brand-sub">
+              <span>自习同行向新</span>
+              <span class="class-badge">2026级通信工程中英班</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="replay-btn" class="btn-replay" hidden>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1L9.6 6.4L15 8L9.6 9.6L8 15L6.4 9.6L1 8L6.4 6.4Z" fill="#E8A317" stroke="#123B72" stroke-width="1.1" />
+            </svg>
+            <span>重播彩蛋</span>
+          </button>
+          <button type="button" id="today-btn" class="btn-today">
+            <span id="today-btn-label">打卡今天</span>
+            <span id="today-btn-date" class="btn-today-date">12月8日</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 21-Slot Milestone Gauge -->
+      <section class="gauge-section" aria-label="21次打卡进度">
+        <div class="gauge-head">
+          <div class="gauge-title">
+            <span>筑基进度</span>
+          </div>
+          <div class="gauge-readout">
+            <span id="extra-chip" class="extra-chip" hidden>+0 超额</span>
+            <span id="gauge-fraction" class="gauge-fraction">8 <span>/ 21 次</span></span>
+          </div>
+        </div>
+        <div id="gauge-track" class="gauge-track" role="img" aria-label="21次进度刻度"></div>
+        <div class="gauge-markers" aria-hidden="true">
+          <span class="gauge-mark gauge-mark-7">第7次</span>
+          <span class="gauge-mark gauge-mark-14">第14次</span>
+          <span class="gauge-mark gauge-mark-21">21 · +2分</span>
+        </div>
+      </section>
+
+      <!-- 6-Stat Ledger Strip -->
+      <section class="ledger" aria-label="打卡数据统计">
+        <div class="stat-cell">
+          <span class="stat-label">已参加</span>
+          <div class="stat-value"><span id="stat-attended">8</span><span class="unit">/ 21 次</span></div>
+          <span id="stat-attended-sub" class="stat-sub">共 29 个自习日</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">还差</span>
+          <div class="stat-value"><span id="stat-needed">13</span><span class="unit">次</span></div>
+          <span id="stat-needed-sub" class="stat-sub">距离综测 +2 分</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">剩余自习日</span>
+          <div class="stat-value"><span id="stat-opps">18</span><span class="unit">天</span></div>
+          <span id="stat-opps-sub" class="stat-sub">含今天</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">还能缺席</span>
+          <div class="stat-value" id="stat-buffer">5<span class="unit">天</span></div>
+          <span id="stat-buffer-tag" class="status-pill tone-ok">余裕充足</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">最早达标</span>
+          <div class="stat-value" id="stat-earliest">12月24日</div>
+          <span id="stat-earliest-sub" class="stat-sub">周四</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-label">当前连签</span>
+          <div class="stat-value"><span id="stat-streak">0</span><span class="unit">天</span></div>
+          <span id="stat-streak-sub" class="stat-sub">最长 4 天</span>
+        </div>
+      </section>
+
+      <!-- Continuous 6-Week Calendar Grid -->
+      <section aria-label="晚自习打卡日历">
+        <div class="cal-header">
+          <div class="cal-title-group">
+            <h2 class="cal-title">打卡日历</h2>
+            <span class="cal-range">2026.11.23 — 12.31</span>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span class="legend-item"><i class="swatch swatch-checked"></i>已参加</span>
+            <span class="legend-item"><i class="swatch swatch-open"></i>未参加</span>
+            <span class="legend-item"><i class="swatch swatch-today"></i>今日</span>
+            <span class="legend-item"><i class="swatch swatch-rest"></i>休(五六)</span>
+            <span class="legend-item"><i class="swatch swatch-future"></i>未到</span>
+          </div>
+        </div>
+
+        <div class="calendar-frame">
+          <div class="weekday-row" aria-hidden="true">
+            <div class="weekday-head">周一</div>
+            <div class="weekday-head">周二</div>
+            <div class="weekday-head">周三</div>
+            <div class="weekday-head">周四</div>
+            <div class="weekday-head is-rest-col">周五</div>
+            <div class="weekday-head is-rest-col">周六</div>
+            <div class="weekday-head">周日</div>
+          </div>
+          <div id="calendar-grid" class="calendar-grid"></div>
+        </div>
+      </section>
+
+      <!-- Poster Footer -->
+      <footer class="sheet-footer">
+        <div class="rules-line">
+          <span>每日 19:30–21:00</span>
+          <span>始末两次签到</span>
+          <span>满 21 次有效打卡</span>
+          <span>综测指定模块加 2 分</span>
+        </div>
+        <div class="footer-right">
+          <span class="motto">坚持自律，遇见更优秀的自己</span>
+          <span id="storage-note" class="storage-note">记录自动保存于当前浏览器</span>
+          <button type="button" id="sync-btn" class="sync-pill-btn" aria-haspopup="dialog">
+            <i class="sync-dot" aria-hidden="true"></i>
+            <span id="sync-btn-text">云同步 · 未开启</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Sync Settings Modal -->
+  <div id="sync-modal" class="sync-modal" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title" hidden>
+    <div class="sync-card">
+      <div class="sync-head">
+        <h2 class="sync-title" id="sync-modal-title">多端云同步（GitHub Gist）</h2>
+        <button type="button" class="close-x-btn" id="sync-close-x" aria-label="关闭同步设置">×</button>
+      </div>
+      <p class="sync-desc">在每台设备上填入一次仅含 <code>gist</code> 权限的 GitHub Token，打卡记录会自动同步到你的私有 Gist。Token 仅保存在当前设备浏览器本地。</p>
+      <a class="sync-helper-link" href="https://github.com/settings/tokens/new?scopes=gist&description=StudyCheckinSync" target="_blank" rel="noopener noreferrer">去 GitHub 一键生成仅含 gist 权限的 Token</a>
+      <div class="sync-field">
+        <label for="sync-gist-input">Gist ID</label>
+        <input id="sync-gist-input" type="text" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="sync-field">
+        <label for="sync-token-input">GitHub Token</label>
+        <input id="sync-token-input" type="password" autocomplete="off" placeholder="ghp_... 或 github_pat_..." />
+      </div>
+      <div id="sync-modal-status" class="sync-modal-status" aria-live="polite"></div>
+      <div class="sync-actions">
+        <button type="button" id="sync-disconnect-btn" class="btn-danger-ghost" hidden>退出同步</button>
+        <button type="button" id="sync-pull-btn" class="btn-secondary" hidden>立即拉取</button>
+        <button type="button" id="sync-save-btn" class="btn-primary">保存并同步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secret Celebration Overlay (dynamically populated only when triggered at 21) -->
+  <div id="celebration-overlay" class="celebration-overlay" role="dialog" aria-modal="true" aria-labelledby="cert-title" hidden></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'study_checkin_2026_comm_en_v1';
+      var SYNC_CONFIG_KEY = 'study_checkin_sync_2026_v1';
+      var DEFAULT_GIST_ID = '8f89a3c6224c8256255d19ccd1671719';
+      var GIST_FILENAME = 'study-checkin-2026.json';
+      var START_KEY = '2026-11-23';
+      var END_KEY = '2026-12-31';
+      var TARGET_COUNT = 21;
+      var REST_WEEKDAYS = new Set([5, 6]); // Friday = 5, Saturday = 6
+      var WEEKDAY_NAMES = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+      var INITIAL_CHECKED = [
+        '2026-11-23',
+        '2026-11-24',
+        '2026-11-25',
+        '2026-11-26',
+        '2026-11-30',
+        '2026-12-01',
+        '2026-12-03',
+        '2026-12-06'
+      ];
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function parseLocalDate(key) {
+        var parts = key.split('-');
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      }
+
+      function formatLocalDate(date) {
+        return date.getFullYear() + '-' + pad2(date.getMonth() + 1) + '-' + pad2(date.getDate());
+      }
+
+      function getTodayKey() {
+        return formatLocalDate(new Date());
+      }
+
+      function formatCNDate(key) {
+        var d = parseLocalDate(key);
+        return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+      }
+
+      function formatDotDate(key) {
+        return key.replace(/-/g, '.');
+      }
+
+      // Build all 39 campaign days (2026-11-23 Mon -> 2026-12-31 Thu)
+      var ALL_DAYS = [];
+      var STUDY_DAYS = [];
+      (function buildCalendarMeta() {
+        var cursor = parseLocalDate(START_KEY);
+        var end = parseLocalDate(END_KEY);
+        while (cursor <= end) {
+          var key = formatLocalDate(cursor);
+          var dow = cursor.getDay();
+          var isRest = REST_WEEKDAYS.has(dow);
+          ALL_DAYS.push({
+            key: key,
+            month: cursor.getMonth() + 1,
+            day: cursor.getDate(),
+            dow: dow,
+            dowLabel: WEEKDAY_NAMES[dow],
+            isRest: isRest
+          });
+          if (!isRest) {
+            STUDY_DAYS.push(key);
+          }
+          cursor.setDate(cursor.getDate() + 1);
+        }
+      })();
+
+      var STUDY_DAY_SET = new Set(STUDY_DAYS);
+      var TOTAL_STUDY_DAYS = STUDY_DAYS.length; // 29
+
+      // State
+      var storageAvailable = true;
+      var activeTodayKey = getTodayKey();
+      var state = loadState(activeTodayKey);
+      var lastToggledKey = null;
+      var lastTriggerEl = null;
+
+      function loadState(todayKey) {
+        var raw = null;
+        try {
+          raw = window.localStorage.getItem(STORAGE_KEY);
+        } catch (err) {
+          storageAvailable = false;
+        }
+
+        if (raw === null && storageAvailable) {
+          var seeded = INITIAL_CHECKED.filter(function (k) {
+            return STUDY_DAY_SET.has(k) && k <= todayKey;
+          }).sort();
+          var seededState = {
+            checkedSet: new Set(seeded),
+            celebrationSeen: seeded.length >= TARGET_COUNT,
+            updatedAt: 0
+          };
+          saveState(seededState.checkedSet, seededState.celebrationSeen, seededState.updatedAt);
+          return seededState;
+        }
+
+        if (!storageAvailable && raw === null) {
+          var fallbackSeed = INITIAL_CHECKED.filter(function (k) {
+            return STUDY_DAY_SET.has(k) && k <= todayKey;
+          });
+          return {
+            checkedSet: new Set(fallbackSeed),
+            celebrationSeen: fallbackSeed.length >= TARGET_COUNT,
+            updatedAt: 0
+          };
+        }
+
+        try {
+          var parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.checked)) {
+            var clean = [];
+            var seen = new Set();
+            for (var i = 0; i < parsed.checked.length; i++) {
+              var k = parsed.checked[i];
+              if (typeof k === 'string' && STUDY_DAY_SET.has(k) && k <= todayKey && !seen.has(k)) {
+                seen.add(k);
+                clean.push(k);
+              }
+            }
+            clean.sort();
+            return {
+              checkedSet: new Set(clean),
+              celebrationSeen: Boolean(parsed.celebrationSeen) && clean.length >= TARGET_COUNT,
+              updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : 0
+            };
+          }
+        } catch (parseErr) {
+          // Corrupted JSON falls back cleanly to empty state
+        }
+
+        return {
+          checkedSet: new Set(),
+          celebrationSeen: false,
+          updatedAt: 0
+        };
+      }
+
+      function saveState(checkedSet, celebrationSeen, updatedAt) {
+        var payload = {
+          version: 1,
+          initialized: true,
+          updatedAt: typeof updatedAt === 'number' ? updatedAt : 0,
+          checked: Array.from(checkedSet).sort(),
+          celebrationSeen: Boolean(celebrationSeen)
+        };
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          storageAvailable = true;
+        } catch (err) {
+          storageAvailable = false;
+        }
+      }
+
+      function computeStats(checkedSet, todayKey) {
+        var validChecked = [];
+        var remainingOppsList = [];
+        var i;
+
+        for (i = 0; i < STUDY_DAYS.length; i++) {
+          var k = STUDY_DAYS[i];
+          if (k <= todayKey && checkedSet.has(k)) {
+            validChecked.push(k);
+          }
+          if (k >= todayKey && !checkedSet.has(k)) {
+            remainingOppsList.push(k);
+          }
+        }
+
+        var attended = validChecked.length;
+        var remainingNeeded = Math.max(0, TARGET_COUNT - attended);
+        var extraCount = Math.max(0, attended - TARGET_COUNT);
+        var remainingOpportunities = remainingOppsList.length;
+        var buffer = remainingOpportunities - remainingNeeded;
+
+        var oppsSub = '明日起算';
+        if (todayKey > END_KEY) {
+          oppsSub = '周期已结束';
+        } else if (todayKey < START_KEY) {
+          oppsSub = '11月23日起';
+        } else if (STUDY_DAY_SET.has(todayKey) && !checkedSet.has(todayKey)) {
+          oppsSub = '含今天';
+        } else if (remainingOpportunities === 0) {
+          oppsSub = '今日已是最后一天';
+        }
+
+        var earliestKey = null;
+        var earliestMain = '—';
+        var earliestSub = '本周期无法达标';
+        if (attended >= TARGET_COUNT) {
+          earliestKey = validChecked[TARGET_COUNT - 1];
+          earliestMain = formatCNDate(earliestKey);
+          earliestSub = '第 21 次达成日';
+        } else if (remainingNeeded <= remainingOpportunities) {
+          earliestKey = remainingOppsList[remainingNeeded - 1];
+          earliestMain = formatCNDate(earliestKey);
+          earliestSub = WEEKDAY_NAMES[parseLocalDate(earliestKey).getDay()];
+        }
+
+        // Streaks calculated along STUDY_DAYS only (Fri & Sat skipped cleanly)
+        var lastIdx = -1;
+        for (i = 0; i < STUDY_DAYS.length; i++) {
+          if (STUDY_DAYS[i] <= todayKey) {
+            lastIdx = i;
+          } else {
+            break;
+          }
+        }
+
+        var currentStreak = 0;
+        if (lastIdx >= 0) {
+          var ptr = lastIdx;
+          if (STUDY_DAYS[ptr] === todayKey && !checkedSet.has(todayKey)) {
+            ptr -= 1;
+          }
+          while (ptr >= 0 && checkedSet.has(STUDY_DAYS[ptr])) {
+            currentStreak += 1;
+            ptr -= 1;
+          }
+        }
+
+        var bestStreak = 0;
+        var running = 0;
+        for (i = 0; i <= lastIdx; i++) {
+          if (checkedSet.has(STUDY_DAYS[i])) {
+            running += 1;
+            if (running > bestStreak) bestStreak = running;
+          } else {
+            running = 0;
+          }
+        }
+
+        return {
+          validChecked: validChecked,
+          attended: attended,
+          remainingNeeded: remainingNeeded,
+          extraCount: extraCount,
+          remainingOpportunities: remainingOpportunities,
+          oppsSub: oppsSub,
+          buffer: buffer,
+          earliestKey: earliestKey,
+          earliestMain: earliestMain,
+          earliestSub: earliestSub,
+          currentStreak: currentStreak,
+          bestStreak: bestStreak
+        };
+      }
+
+      // DOM refs
+      var todayBtn = document.getElementById('today-btn');
+      var todayBtnLabel = document.getElementById('today-btn-label');
+      var todayBtnDate = document.getElementById('today-btn-date');
+      var replayBtn = document.getElementById('replay-btn');
+      var gaugeTrack = document.getElementById('gauge-track');
+      var gaugeFraction = document.getElementById('gauge-fraction');
+      var extraChip = document.getElementById('extra-chip');
+      var statAttended = document.getElementById('stat-attended');
+      var statAttendedSub = document.getElementById('stat-attended-sub');
+      var statNeeded = document.getElementById('stat-needed');
+      var statNeededSub = document.getElementById('stat-needed-sub');
+      var statOpps = document.getElementById('stat-opps');
+      var statOppsSub = document.getElementById('stat-opps-sub');
+      var statBuffer = document.getElementById('stat-buffer');
+      var statBufferTag = document.getElementById('stat-buffer-tag');
+      var statEarliest = document.getElementById('stat-earliest');
+      var statEarliestSub = document.getElementById('stat-earliest-sub');
+      var statStreak = document.getElementById('stat-streak');
+      var statStreakSub = document.getElementById('stat-streak-sub');
+      var calendarGrid = document.getElementById('calendar-grid');
+      var storageNote = document.getElementById('storage-note');
+      var overlayEl = document.getElementById('celebration-overlay');
+      var syncBtn = document.getElementById('sync-btn');
+      var syncBtnText = document.getElementById('sync-btn-text');
+      var syncModal = document.getElementById('sync-modal');
+      var syncCloseX = document.getElementById('sync-close-x');
+      var syncGistInput = document.getElementById('sync-gist-input');
+      var syncTokenInput = document.getElementById('sync-token-input');
+      var syncModalStatus = document.getElementById('sync-modal-status');
+      var syncSaveBtn = document.getElementById('sync-save-btn');
+      var syncPullBtn = document.getElementById('sync-pull-btn');
+      var syncDisconnectBtn = document.getElementById('sync-disconnect-btn');
+
+      // Pre-build 21 gauge slots
+      var gaugeSlots = [];
+      (function initGaugeSlots() {
+        var frag = document.createDocumentFragment();
+        for (var i = 1; i <= TARGET_COUNT; i++) {
+          var slot = document.createElement('div');
+          slot.className = 'gauge-slot';
+          if (i === 7 || i === 14 || i === 21) {
+            slot.classList.add('is-milestone');
+          }
+          gaugeSlots.push(slot);
+          frag.appendChild(slot);
+        }
+        gaugeTrack.appendChild(frag);
+      })();
+
+      function createCheckSVG() {
+        var ns = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 18 18');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('class', 'check-stamp');
+        var path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', 'M3.8 9.4L7.3 12.8L14.2 5.4');
+        path.setAttribute('stroke', '#FFFFFF');
+        path.setAttribute('stroke-width', '2.3');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function render() {
+        var todayKey = activeTodayKey;
+        var stats = computeStats(state.checkedSet, todayKey);
+
+        // Today button
+        todayBtn.classList.remove('is-checked');
+        if (todayKey < START_KEY) {
+          todayBtn.disabled = true;
+          todayBtnLabel.textContent = '11月23日开始';
+          todayBtnDate.textContent = formatCNDate(todayKey);
+        } else if (todayKey > END_KEY) {
+          todayBtn.disabled = true;
+          todayBtnLabel.textContent = '活动已结束';
+          todayBtnDate.textContent = '12月31日止';
+        } else if (!STUDY_DAY_SET.has(todayKey)) {
+          todayBtn.disabled = true;
+          todayBtnLabel.textContent = '今日休息日';
+          todayBtnDate.textContent = formatCNDate(todayKey);
+        } else {
+          todayBtn.disabled = false;
+          var todayChecked = state.checkedSet.has(todayKey);
+          if (todayChecked) {
+            todayBtn.classList.add('is-checked');
+            todayBtnLabel.textContent = '今日已打卡';
+          } else {
+            todayBtnLabel.textContent = '打卡今天';
+          }
+          todayBtnDate.textContent = formatCNDate(todayKey);
+        }
+
+        // Replay button strictly hidden until attended >= 21
+        replayBtn.hidden = stats.attended < TARGET_COUNT;
+
+        // 21-Slot Gauge
+        var filledCount = Math.min(TARGET_COUNT, stats.attended);
+        for (var s = 0; s < TARGET_COUNT; s++) {
+          var slot = gaugeSlots[s];
+          var wasFilled = slot.classList.contains('is-filled');
+          var shouldFill = s < filledCount;
+          slot.classList.toggle('is-filled', shouldFill);
+          slot.classList.toggle('is-cap-done', s === TARGET_COUNT - 1 && stats.attended >= TARGET_COUNT);
+          if (!wasFilled && shouldFill && lastToggledKey !== null) {
+            slot.classList.remove('is-pop');
+            void slot.offsetWidth;
+            slot.classList.add('is-pop');
+          } else if (!shouldFill) {
+            slot.classList.remove('is-pop');
+          }
+        }
+        gaugeTrack.setAttribute('aria-label', '已完成 ' + stats.attended + ' 次，目标 ' + TARGET_COUNT + ' 次');
+        gaugeFraction.innerHTML = stats.attended + ' <span>/ ' + TARGET_COUNT + ' 次</span>';
+        if (stats.extraCount > 0) {
+          extraChip.hidden = false;
+          extraChip.textContent = '+' + stats.extraCount + ' 超额';
+        } else {
+          extraChip.hidden = true;
+        }
+
+        // Ledger Stats
+        statAttended.textContent = String(stats.attended);
+        statAttendedSub.textContent = stats.attended >= TARGET_COUNT
+          ? '已达成21次目标'
+          : '共 ' + TOTAL_STUDY_DAYS + ' 个自习日';
+
+        statNeeded.textContent = String(stats.remainingNeeded);
+        statNeededSub.textContent = stats.remainingNeeded === 0 ? '综测 +2 分已解锁' : '距离综测 +2 分';
+
+        statOpps.textContent = String(stats.remainingOpportunities);
+        statOppsSub.textContent = stats.oppsSub;
+
+        if (stats.attended >= TARGET_COUNT) {
+          statBuffer.textContent = '已稳拿';
+          statBufferTag.textContent = stats.extraCount > 0 ? '超额 +' + stats.extraCount + ' 次' : '已达标';
+          statBufferTag.className = 'status-pill tone-done';
+        } else if (stats.buffer < 0) {
+          statBuffer.innerHTML = '差 ' + (-stats.buffer) + '<span class="unit">天</span>';
+          statBufferTag.textContent = '最多 ' + (stats.attended + stats.remainingOpportunities) + ' 次';
+          statBufferTag.className = 'status-pill tone-danger';
+        } else if (stats.buffer === 0) {
+          statBuffer.innerHTML = '0<span class="unit">天</span>';
+          statBufferTag.textContent = '需全勤';
+          statBufferTag.className = 'status-pill tone-warn';
+        } else if (stats.buffer <= 2) {
+          statBuffer.innerHTML = stats.buffer + '<span class="unit">天</span>';
+          statBufferTag.textContent = '注意节奏';
+          statBufferTag.className = 'status-pill tone-warn';
+        } else {
+          statBuffer.innerHTML = stats.buffer + '<span class="unit">天</span>';
+          statBufferTag.textContent = '余裕充足';
+          statBufferTag.className = 'status-pill tone-ok';
+        }
+
+        statEarliest.textContent = stats.earliestMain;
+        statEarliestSub.textContent = stats.earliestSub;
+
+        statStreak.textContent = String(stats.currentStreak);
+        statStreakSub.textContent = '最长 ' + stats.bestStreak + ' 天';
+
+        // Storage note
+        if (!storageAvailable) {
+          storageNote.textContent = '当前浏览器限制本地存储，刷新后记录可能丢失';
+          storageNote.classList.add('is-warning');
+        } else {
+          storageNote.textContent = '记录自动保存于当前浏览器';
+          storageNote.classList.remove('is-warning');
+        }
+
+        // Calendar Grid (39 campaign days + 3 trailing blank slots = 42)
+        var gridFrag = document.createDocumentFragment();
+        for (var idx = 0; idx < ALL_DAYS.length; idx++) {
+          var item = ALL_DAYS[idx];
+          var isToday = item.key === todayKey;
+          var isFuture = item.key > todayKey;
+          var isChecked = !item.isRest && !isFuture && state.checkedSet.has(item.key);
+          var isClickable = !item.isRest && !isFuture;
+
+          var cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'day-cell';
+          cell.dataset.date = item.key;
+
+          if (item.isRest) {
+            cell.classList.add('is-rest');
+            cell.disabled = true;
+            cell.setAttribute('aria-disabled', 'true');
+            cell.setAttribute('aria-label', '2026年' + item.month + '月' + item.day + '日 ' + item.dowLabel + '，休息日不可打卡');
+          } else if (isFuture) {
+            cell.classList.add('is-future');
+            cell.disabled = true;
+            cell.setAttribute('aria-disabled', 'true');
+            cell.title = '未到日期暂不可打卡';
+            cell.setAttribute('aria-label', '2026年' + item.month + '月' + item.day + '日 ' + item.dowLabel + '，未到日期');
+          } else {
+            cell.classList.add(isChecked ? 'is-checked' : 'is-open');
+            cell.setAttribute('aria-pressed', isChecked ? 'true' : 'false');
+            if (isToday) {
+              cell.classList.add('is-today');
+            }
+            if (lastToggledKey === item.key) {
+              cell.classList.add('is-just-toggled');
+            }
+            var ariaParts = ['2026年' + item.month + '月' + item.day + '日 ' + item.dowLabel];
+            if (isToday) ariaParts.push('今天');
+            ariaParts.push(isChecked ? '已参加' : '未参加');
+            ariaParts.push('点击切换');
+            cell.setAttribute('aria-label', ariaParts.join('，'));
+          }
+
+          var top = document.createElement('div');
+          top.className = 'day-cell-top';
+          var numEl = document.createElement('span');
+          numEl.className = 'day-num';
+          numEl.textContent = String(item.day);
+          top.appendChild(numEl);
+
+          if (isToday && !item.isRest) {
+            var tTag = document.createElement('span');
+            tTag.className = 'today-tag';
+            tTag.textContent = '今';
+            top.appendChild(tTag);
+          } else if (item.key === '2026-11-23' || item.key === '2026-12-01') {
+            var mTag = document.createElement('span');
+            mTag.className = 'month-tag';
+            mTag.textContent = item.month + '月';
+            top.appendChild(mTag);
+          }
+
+          var bottom = document.createElement('div');
+          bottom.className = 'day-cell-bottom';
+          var stateSpan = document.createElement('span');
+          stateSpan.className = 'day-state-text';
+          if (item.isRest) {
+            stateSpan.textContent = '休';
+          } else if (isFuture) {
+            stateSpan.textContent = '未到';
+          } else if (isChecked) {
+            stateSpan.textContent = '已签';
+          } else {
+            stateSpan.textContent = isToday ? '待签' : '未签';
+          }
+          bottom.appendChild(stateSpan);
+
+          if (isChecked) {
+            bottom.appendChild(createCheckSVG());
+          }
+
+          cell.appendChild(top);
+          cell.appendChild(bottom);
+          gridFrag.appendChild(cell);
+        }
+
+        // Trailing 3 blank slots to complete 6x7 sheet
+        for (var b = 0; b < 3; b++) {
+          var blank = document.createElement('div');
+          blank.className = 'day-cell is-blank';
+          blank.setAttribute('aria-hidden', 'true');
+          gridFrag.appendChild(blank);
+        }
+
+        calendarGrid.innerHTML = '';
+        calendarGrid.appendChild(gridFrag);
+        lastToggledKey = null;
+      }
+
+      function toggleDay(dateKey, triggerEl) {
+        if (!STUDY_DAY_SET.has(dateKey) || dateKey > activeTodayKey) {
+          return;
+        }
+        var prevStats = computeStats(state.checkedSet, activeTodayKey);
+        if (state.checkedSet.has(dateKey)) {
+          state.checkedSet.delete(dateKey);
+        } else {
+          state.checkedSet.add(dateKey);
+        }
+        lastToggledKey = dateKey;
+        var nextStats = computeStats(state.checkedSet, activeTodayKey);
+
+        var shouldOpenEgg = false;
+        if (prevStats.attended < TARGET_COUNT && nextStats.attended >= TARGET_COUNT) {
+          state.celebrationSeen = true;
+          shouldOpenEgg = true;
+        } else if (nextStats.attended < TARGET_COUNT) {
+          state.celebrationSeen = false;
+        }
+
+        state.updatedAt = Date.now();
+        saveState(state.checkedSet, state.celebrationSeen, state.updatedAt);
+        render();
+        schedulePush();
+
+        if (shouldOpenEgg) {
+          openCelebration(triggerEl || null, nextStats);
+        }
+      }
+
+      calendarGrid.addEventListener('click', function (e) {
+        var btn = e.target.closest('button.day-cell');
+        if (!btn || btn.disabled) return;
+        var key = btn.dataset.date;
+        if (key) {
+          toggleDay(key, btn);
+        }
+      });
+
+      todayBtn.addEventListener('click', function () {
+        if (todayBtn.disabled) return;
+        toggleDay(activeTodayKey, todayBtn);
+      });
+
+      replayBtn.addEventListener('click', function () {
+        var stats = computeStats(state.checkedSet, activeTodayKey);
+        if (stats.attended >= TARGET_COUNT) {
+          openCelebration(replayBtn, stats);
+        }
+      });
+
+      // Midnight rollover check + foreground cloud sync
+      function checkDateRollover() {
+        var nowKey = getTodayKey();
+        if (nowKey !== activeTodayKey) {
+          activeTodayKey = nowKey;
+          render();
+        }
+      }
+      setInterval(checkDateRollover, 60000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) {
+          checkDateRollover();
+          if (syncConfig && Date.now() - lastSyncAttemptAt >= 15000) {
+            syncWithGist();
+          }
+        }
+      });
+
+      /* ================================================================
+         Lightweight GitHub Gist Cloud Sync Module
+         ================================================================ */
+      var syncConfig = loadSyncConfig();
+      var pushTimer = null;
+      var lastSyncAttemptAt = 0;
+
+      function loadSyncConfig() {
+        try {
+          var raw = window.localStorage.getItem(SYNC_CONFIG_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.token === 'string' && parsed.token.trim()) {
+            return {
+              gistId: (typeof parsed.gistId === 'string' && parsed.gistId.trim()) ? parsed.gistId.trim() : DEFAULT_GIST_ID,
+              token: parsed.token.trim()
+            };
+          }
+        } catch (err) {}
+        return null;
+      }
+
+      function saveSyncConfig(cfg) {
+        syncConfig = cfg;
+        try {
+          window.localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(cfg));
+        } catch (err) {}
+      }
+
+      function clearSyncConfig() {
+        syncConfig = null;
+        if (pushTimer) {
+          clearTimeout(pushTimer);
+          pushTimer = null;
+        }
+        try {
+          window.localStorage.removeItem(SYNC_CONFIG_KEY);
+        } catch (err) {}
+      }
+
+      function formatHHMM(date) {
+        return pad2(date.getHours()) + ':' + pad2(date.getMinutes());
+      }
+
+      function setSyncStatus(mode, text) {
+        syncBtn.classList.remove('is-synced', 'is-syncing', 'is-error');
+        if (mode === 'synced') syncBtn.classList.add('is-synced');
+        else if (mode === 'syncing') syncBtn.classList.add('is-syncing');
+        else if (mode === 'error') syncBtn.classList.add('is-error');
+        syncBtnText.textContent = text;
+      }
+
+      function setModalStatus(msg, tone) {
+        syncModalStatus.textContent = msg || '';
+        syncModalStatus.className = 'sync-modal-status' + (tone ? ' is-' + tone : '');
+      }
+
+      function sanitizeCheckedList(arr) {
+        var clean = [];
+        var seen = new Set();
+        if (!Array.isArray(arr)) return clean;
+        for (var i = 0; i < arr.length; i++) {
+          var k = arr[i];
+          if (typeof k === 'string' && STUDY_DAY_SET.has(k) && k <= activeTodayKey && !seen.has(k)) {
+            seen.add(k);
+            clean.push(k);
+          }
+        }
+        clean.sort();
+        return clean;
+      }
+
+      function gistHeaders(token) {
+        return {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': 'Bearer ' + token,
+          'Content-Type': 'application/json'
+        };
+      }
+
+      async function pullFromGist(forceAdopt) {
+        if (!syncConfig) return false;
+        lastSyncAttemptAt = Date.now();
+        setSyncStatus('syncing', '云同步 · 同步中...');
+        try {
+          var res = await window.fetch('https://api.github.com/gists/' + encodeURIComponent(syncConfig.gistId), {
+            method: 'GET',
+            headers: gistHeaders(syncConfig.token),
+            cache: 'no-store'
+          });
+          if (!res.ok) {
+            throw new Error('HTTP ' + res.status);
+          }
+          var data = await res.json();
+          var fileObj = data && data.files && data.files[GIST_FILENAME];
+          if (!fileObj || typeof fileObj.content !== 'string') {
+            return await pushToGist();
+          }
+          var remote = JSON.parse(fileObj.content);
+          var remoteUpdatedAt = (remote && typeof remote.updatedAt === 'number') ? remote.updatedAt : 0;
+          var remoteClean = sanitizeCheckedList(remote && remote.checked);
+
+          if (forceAdopt || remoteUpdatedAt > state.updatedAt) {
+            state.checkedSet = new Set(remoteClean);
+            state.celebrationSeen = Boolean(remote && remote.celebrationSeen) && remoteClean.length >= TARGET_COUNT;
+            state.updatedAt = remoteUpdatedAt || Date.now();
+            saveState(state.checkedSet, state.celebrationSeen, state.updatedAt);
+            render();
+            setSyncStatus('synced', '云同步 · 已同步 ' + formatHHMM(new Date()));
+            return true;
+          }
+          if (state.updatedAt > remoteUpdatedAt) {
+            return await pushToGist();
+          }
+          setSyncStatus('synced', '云同步 · 已同步 ' + formatHHMM(new Date()));
+          return true;
+        } catch (err) {
+          setSyncStatus('error', '云同步 · 离线/重试');
+          return false;
+        }
+      }
+
+      async function pushToGist() {
+        if (!syncConfig) return false;
+        lastSyncAttemptAt = Date.now();
+        setSyncStatus('syncing', '云同步 · 上传中...');
+        try {
+          var bodyObj = {
+            files: {}
+          };
+          bodyObj.files[GIST_FILENAME] = {
+            content: JSON.stringify({
+              version: 1,
+              initialized: true,
+              updatedAt: state.updatedAt,
+              checked: Array.from(state.checkedSet).sort(),
+              celebrationSeen: Boolean(state.celebrationSeen)
+            }, null, 2)
+          };
+          var res = await window.fetch('https://api.github.com/gists/' + encodeURIComponent(syncConfig.gistId), {
+            method: 'PATCH',
+            headers: gistHeaders(syncConfig.token),
+            body: JSON.stringify(bodyObj)
+          });
+          if (!res.ok) {
+            throw new Error('HTTP ' + res.status);
+          }
+          setSyncStatus('synced', '云同步 · 已同步 ' + formatHHMM(new Date()));
+          return true;
+        } catch (err) {
+          setSyncStatus('error', '云同步 · 离线/重试');
+          return false;
+        }
+      }
+
+      function syncWithGist() {
+        return pullFromGist(false);
+      }
+
+      function schedulePush() {
+        if (!syncConfig) return;
+        if (pushTimer) clearTimeout(pushTimer);
+        pushTimer = setTimeout(function () {
+          pushTimer = null;
+          pushToGist();
+        }, 400);
+      }
+
+      function openSyncModal() {
+        syncGistInput.value = syncConfig ? syncConfig.gistId : DEFAULT_GIST_ID;
+        syncTokenInput.value = syncConfig ? syncConfig.token : '';
+        syncPullBtn.hidden = !syncConfig;
+        syncDisconnectBtn.hidden = !syncConfig;
+        setModalStatus(syncConfig ? '当前设备已开启云同步。' : '', '');
+        syncModal.hidden = false;
+        syncTokenInput.focus();
+      }
+
+      function closeSyncModal() {
+        if (syncModal.hidden) return;
+        syncModal.hidden = true;
+        syncBtn.focus();
+      }
+
+      syncBtn.addEventListener('click', openSyncModal);
+      syncCloseX.addEventListener('click', closeSyncModal);
+      syncModal.addEventListener('click', function (e) {
+        if (e.target === syncModal) closeSyncModal();
+      });
+
+      syncSaveBtn.addEventListener('click', async function () {
+        var gistId = syncGistInput.value.trim() || DEFAULT_GIST_ID;
+        var token = syncTokenInput.value.trim();
+        if (!token) {
+          setModalStatus('请先粘贴包含 gist 权限的 GitHub Token。', 'err');
+          syncTokenInput.focus();
+          return;
+        }
+        saveSyncConfig({ gistId: gistId, token: token });
+        syncPullBtn.hidden = false;
+        syncDisconnectBtn.hidden = false;
+        setModalStatus('正在连接 GitHub Gist 同步...', '');
+        var ok = await syncWithGist();
+        if (ok) {
+          setModalStatus('同步成功！以后打卡会自动跨设备同步。', 'ok');
+        } else {
+          setModalStatus('同步失败，请检查 Gist ID、Token 权限（需勾选 gist）或网络。', 'err');
+        }
+      });
+
+      syncPullBtn.addEventListener('click', async function () {
+        setModalStatus('正在从云端拉取最新记录...', '');
+        var ok = await pullFromGist(true);
+        if (ok) {
+          setModalStatus('已拉取云端最新记录。', 'ok');
+        } else {
+          setModalStatus('拉取失败，请检查网络或 Token。', 'err');
+        }
+      });
+
+      syncDisconnectBtn.addEventListener('click', function () {
+        clearSyncConfig();
+        setSyncStatus('idle', '云同步 · 未开启');
+        syncTokenInput.value = '';
+        syncPullBtn.hidden = true;
+        syncDisconnectBtn.hidden = true;
+        setModalStatus('已关闭本设备云同步（本地打卡记录仍保留）。', '');
+      });
+
+      if (syncConfig) {
+        syncWithGist();
+      } else {
+        setSyncStatus('idle', '云同步 · 未开启');
+      }
+
+      /* ================================================================
+         Secret 21-Day Completion Easter Egg Module
+         ================================================================ */
+      var eggMuted = false;
+      var audioCtx = null;
+      var activeTimers = [];
+      var activeOscs = [];
+      var fxRafId = null;
+      var waveRafId = null;
+
+      function prefersReducedMotion() {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+
+      function ensureAudioCtx() {
+        if (eggMuted) return null;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) {
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function stopAllAudio() {
+        while (activeTimers.length) {
+          clearTimeout(activeTimers.pop());
+        }
+        while (activeOscs.length) {
+          var osc = activeOscs.pop();
+          try {
+            osc.stop();
+          } catch (e) {}
+        }
+      }
+
+      function playTone(freq, startOffsetSec, durationSec, peakGain, type) {
+        if (eggMuted) return;
+        var ctx = ensureAudioCtx();
+        if (!ctx) return;
+        try {
+          var now = ctx.currentTime + (startOffsetSec || 0);
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(peakGain || 0.06, now + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + durationSec + 0.03);
+          activeOscs.push(osc);
+        } catch (err) {
+          // Silent fallback
+        }
+      }
+
+      function playFanfare() {
+        // Gentle Cmaj9 ascending chime
+        var notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98];
+        for (var i = 0; i < notes.length; i++) {
+          playTone(notes[i], i * 0.085, 0.42, 0.055, i % 2 === 0 ? 'sine' : 'triangle');
+        }
+      }
+
+      function playStampSound() {
+        playTone(138, 0, 0.11, 0.08, 'triangle');
+        playTone(523.25, 0.04, 0.36, 0.055, 'sine');
+        playTone(783.99, 0.07, 0.38, 0.05, 'sine');
+        playTone(1318.5, 0.11, 0.45, 0.045, 'sine');
+      }
+
+      function playConfettiChime() {
+        playTone(783.99, 0, 0.24, 0.045, 'sine');
+        playTone(1046.5, 0.07, 0.28, 0.045, 'sine');
+        playTone(1567.98, 0.14, 0.34, 0.045, 'sine');
+      }
+
+      function playMorseSequence() {
+        // ITU Morse for "21 DAYS": ..--- .---- / -.. .- -.-- ...
+        var pattern = [
+          '.','.','-','-','-', ' ',
+          '.','-','-','-','-', '/',
+          '-','.','.', ' ',
+          '.','-', ' ',
+          '-','.','-','-', ' ',
+          '.','.','.'
+        ];
+        var t = 0;
+        for (var i = 0; i < pattern.length; i++) {
+          var ch = pattern[i];
+          if (ch === '.') {
+            playTone(660, t, 0.065, 0.05, 'sine');
+            t += 0.11;
+          } else if (ch === '-') {
+            playTone(660, t, 0.195, 0.05, 'sine');
+            t += 0.24;
+          } else if (ch === ' ') {
+            t += 0.12;
+          } else if (ch === '/') {
+            t += 0.26;
+          }
+        }
+      }
+
+      function closeCelebration() {
+        if (overlayEl.hidden) return;
+        stopAllAudio();
+        if (fxRafId !== null) {
+          cancelAnimationFrame(fxRafId);
+          fxRafId = null;
+        }
+        if (waveRafId !== null) {
+          cancelAnimationFrame(waveRafId);
+          waveRafId = null;
+        }
+        overlayEl.hidden = true;
+        overlayEl.innerHTML = '';
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function' && document.contains(lastTriggerEl)) {
+          lastTriggerEl.focus();
+        }
+      }
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (!overlayEl.hidden) {
+            e.preventDefault();
+            closeCelebration();
+          } else if (!syncModal.hidden) {
+            e.preventDefault();
+            closeSyncModal();
+          }
+        }
+      });
+
+      overlayEl.addEventListener('click', function (e) {
+        if (e.target === overlayEl) {
+          closeCelebration();
+        }
+      });
+
+      function openCelebration(triggerEl, stats) {
+        lastTriggerEl = triggerEl || document.activeElement;
+        stopAllAudio();
+        if (fxRafId !== null) cancelAnimationFrame(fxRafId);
+        if (waveRafId !== null) cancelAnimationFrame(waveRafId);
+
+        var achievedDateStr = stats.earliestKey ? formatDotDate(stats.earliestKey) : '2026.12';
+        var reduced = prefersReducedMotion();
+
+        overlayEl.innerHTML =
+          '<canvas class="fx-canvas" id="fx-canvas" aria-hidden="true"></canvas>' +
+          '<div class="cert-card" id="cert-card">' +
+            '<div class="cert-topbar">' +
+              '<span class="cert-tag">2026级通信工程中英班 · 荣誉凭证</span>' +
+              '<div class="cert-top-controls">' +
+                '<button type="button" class="icon-pill-btn" id="egg-mute-btn">' + (eggMuted ? '已静音' : '音效开') + '</button>' +
+                '<button type="button" class="close-x-btn" id="egg-close-x" aria-label="关闭彩蛋">×</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="wave-stage">' +
+              '<div class="wave-meta">' +
+                '<span>21日链路锁定 · 载波同步</span>' +
+                '<strong id="wave-snr-label">' + (reduced ? 'SNR MAX · 已锁定' : '同步中...') + '</strong>' +
+              '</div>' +
+              '<canvas class="wave-canvas" id="wave-canvas" aria-hidden="true"></canvas>' +
+            '</div>' +
+
+            '<div class="cert-hero">' +
+              '<svg class="cert-desk-svg" viewBox="0 0 120 96" fill="none" aria-hidden="true">' +
+                '<path d="M8 84H112" stroke="#123B72" stroke-width="2" stroke-linecap="round" />' +
+                '<path class="lamp-glow" d="M29 30L10 78H52L36 30Z" fill="#9EDBFF" />' +
+                '<path d="M18 84H34M26 84V52L34 30" stroke="#123B72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />' +
+                '<path d="M25 27C28 19 37 18 42 23L36 33L25 27Z" fill="#9EDBFF" stroke="#123B72" stroke-width="2" stroke-linejoin="round" />' +
+                '<rect x="52" y="54" width="38" height="30" rx="4" fill="#FFFFFF" stroke="#123B72" stroke-width="1.8" />' +
+                '<path d="M71 54V84" stroke="#123B72" stroke-width="1.4" />' +
+                '<path d="M57 62H66M57 68H66M57 74H64M75 62H85M75 68H85M75 74H82" stroke="#2E9DF7" stroke-width="1.8" stroke-linecap="round" />' +
+                '<path d="M96 67H106V79C106 81.8 103.8 84 101 84C98.2 84 96 81.8 96 79V67Z" fill="#D9F1FF" stroke="#123B72" stroke-width="1.8" />' +
+                '<path d="M106 70H109C110.7 70 112 71.3 112 73C112 74.7 110.7 76 109 76H106" stroke="#123B72" stroke-width="1.7" />' +
+                '<path d="M99 57C98 54 101 52 100 49M104 59C103 56 106 54 105 51" stroke="#8ED4FF" stroke-width="1.5" stroke-linecap="round" />' +
+                '<rect x="52" y="34" width="4" height="8" rx="1.5" fill="#2E9DF7" />' +
+                '<rect x="58" y="30" width="4" height="12" rx="1.5" fill="#2E9DF7" />' +
+                '<rect x="64" y="25" width="4" height="17" rx="1.5" fill="#2E9DF7" />' +
+                '<rect x="70" y="20" width="4" height="22" rx="1.5" fill="#2E9DF7" />' +
+                '<rect x="76" y="15" width="4" height="27" rx="1.5" fill="#157A66" />' +
+                '<path d="M98 18L100 24L106 26L100 28L98 34L96 28L90 26L96 24Z" fill="#E8A317" />' +
+              '</svg>' +
+              '<div>' +
+                '<h2 class="cert-title" id="cert-title">二十一日深耕达成</h2>' +
+                '<p class="cert-subtitle">信号满格，综测 +2 分已就位</p>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="cert-stats">' +
+              '<div class="cert-stat"><div class="cert-stat-k">达标日期</div><div class="cert-stat-v">' + achievedDateStr + '</div></div>' +
+              '<div class="cert-stat"><div class="cert-stat-k">累计有效打卡</div><div class="cert-stat-v">' + stats.attended + ' / ' + TOTAL_STUDY_DAYS + ' 次</div></div>' +
+              '<div class="cert-stat"><div class="cert-stat-k">最长连签</div><div class="cert-stat-v">' + stats.bestStreak + ' 天</div></div>' +
+            '</div>' +
+
+            '<div class="stamp-zone">' +
+              '<div class="stamp-copy">' +
+                '<div class="stamp-copy-title" id="stamp-copy-title">签收你的 21 天筑基印章</div>' +
+                '<div class="stamp-copy-desc" id="stamp-copy-desc">从 11 月 23 日亮灯开始，每一场 19:30–21:00 都算数。</div>' +
+              '</div>' +
+              '<button type="button" class="btn-stamp" id="btn-stamp">按下盖章 · 签收 +2 分</button>' +
+              '<svg class="seal-badge" id="seal-badge" viewBox="0 0 100 100" hidden aria-label="21/21 已达标印章">' +
+                '<circle cx="50" cy="50" r="45" fill="#FFF8E6" stroke="#123B72" stroke-width="3" />' +
+                '<circle cx="50" cy="50" r="39" fill="none" stroke="#E8A317" stroke-width="1.6" stroke-dasharray="4 3" />' +
+                '<text x="50" y="34" text-anchor="middle" fill="#123B72" font-size="10" font-weight="800" font-family="sans-serif">2026 COMM-ENG</text>' +
+                '<text x="50" y="53" text-anchor="middle" fill="#2E9DF7" font-size="16" font-weight="900" font-family="sans-serif">21 / 21</text>' +
+                '<text x="50" y="69" text-anchor="middle" fill="#157A66" font-size="10.5" font-weight="800" font-family="sans-serif">已达标 · 综测+2</text>' +
+              '</svg>' +
+            '</div>' +
+
+            '<div class="morse-box">' +
+              '<button type="button" class="morse-btn" id="morse-btn" aria-expanded="false">' +
+                '<span class="morse-pattern" aria-label="摩斯电码彩蛋">' +
+                  '<i class="m-dot"></i><i class="m-dot"></i><i class="m-dash"></i><i class="m-dash"></i><i class="m-dash"></i><i class="m-gap"></i>' +
+                  '<i class="m-dot"></i><i class="m-dash"></i><i class="m-dash"></i><i class="m-dash"></i><i class="m-dash"></i><i class="m-gap"></i><i class="m-gap"></i>' +
+                  '<i class="m-dash"></i><i class="m-dot"></i><i class="m-dot"></i><i class="m-gap"></i>' +
+                  '<i class="m-dot"></i><i class="m-dash"></i><i class="m-gap"></i>' +
+                  '<i class="m-dash"></i><i class="m-dot"></i><i class="m-dash"></i><i class="m-dash"></i><i class="m-gap"></i>' +
+                  '<i class="m-dot"></i><i class="m-dot"></i><i class="m-dot"></i>' +
+                '</span>' +
+                '<span class="morse-hint" id="morse-hint">解码密电</span>' +
+              '</button>' +
+              '<div class="morse-decoded" id="morse-decoded" hidden>21 DAYS · SIGNAL CLEAR — 每一晚的安静坚持，都在悄悄拉满你的信噪比。</div>' +
+            '</div>' +
+
+            '<div class="cert-footer">' +
+              '<button type="button" class="btn-secondary" id="egg-confetti-btn">再放一次礼花</button>' +
+              '<button type="button" class="btn-primary" id="egg-done-btn">收好证书</button>' +
+            '</div>' +
+          '</div>';
+
+        overlayEl.hidden = false;
+
+        var certCard = document.getElementById('cert-card');
+        var muteBtn = document.getElementById('egg-mute-btn');
+        var closeX = document.getElementById('egg-close-x');
+        var doneBtn = document.getElementById('egg-done-btn');
+        var stampBtn = document.getElementById('btn-stamp');
+        var sealBadge = document.getElementById('seal-badge');
+        var stampTitle = document.getElementById('stamp-copy-title');
+        var stampDesc = document.getElementById('stamp-copy-desc');
+        var morseBtn = document.getElementById('morse-btn');
+        var morseHint = document.getElementById('morse-hint');
+        var morseDecoded = document.getElementById('morse-decoded');
+        var confettiBtn = document.getElementById('egg-confetti-btn');
+        var fxCanvas = document.getElementById('fx-canvas');
+        var waveCanvas = document.getElementById('wave-canvas');
+        var waveSnrLabel = document.getElementById('wave-snr-label');
+
+        // Particle & Wave FX
+        var particles = [];
+        var rings = [];
+        var palette = ['#2E9DF7', '#123B72', '#E8A317', '#157A66', '#8ED4FF'];
+
+        function resizeFx() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          fxCanvas.width = Math.floor(window.innerWidth * dpr);
+          fxCanvas.height = Math.floor(window.innerHeight * dpr);
+          var ctx = fxCanvas.getContext('2d');
+          if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeFx();
+
+        function spawnBurst(count, withRings) {
+          if (reduced) return;
+          var cx = window.innerWidth / 2;
+          var cy = window.innerHeight * 0.42;
+          if (withRings) {
+            for (var r = 0; r < 3; r++) {
+              rings.push({
+                x: cx,
+                y: cy,
+                radius: 24 + r * 18,
+                alpha: 0.65 - r * 0.14,
+                speed: 4.5 + r * 0.8
+              });
+            }
+          }
+          for (var i = 0; i < count; i++) {
+            var angle = Math.random() * Math.PI * 2;
+            var speed = 2.8 + Math.random() * 7.2;
+            particles.push({
+              x: cx + (Math.random() - 0.5) * 80,
+              y: cy + (Math.random() - 0.5) * 40,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 3.2,
+              size: 5 + Math.random() * 6,
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 0.22,
+              color: palette[i % palette.length],
+              isStar: i % 3 === 0,
+              life: 1
+            });
+          }
+        }
+
+        function drawStar(ctx, x, y, r, rot, color, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.globalAlpha = Math.max(0, alpha);
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(0, -r);
+          ctx.lineTo(r * 0.28, -r * 0.28);
+          ctx.lineTo(r, 0);
+          ctx.lineTo(r * 0.28, r * 0.28);
+          ctx.lineTo(0, r);
+          ctx.lineTo(-r * 0.28, r * 0.28);
+          ctx.lineTo(-r, 0);
+          ctx.lineTo(-r * 0.28, -r * 0.28);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function tickFx() {
+          if (overlayEl.hidden) return;
+          var ctx = fxCanvas.getContext('2d');
+          if (!ctx) return;
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          for (var r = rings.length - 1; r >= 0; r--) {
+            var ring = rings[r];
+            ring.radius += ring.speed;
+            ring.alpha -= 0.011;
+            if (ring.alpha <= 0) {
+              rings.splice(r, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(ring.x, ring.y, ring.radius, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(46, 157, 247, ' + ring.alpha.toFixed(3) + ')';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          for (var i = particles.length - 1; i >= 0; i--) {
+            var p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.16;
+            p.vx *= 0.99;
+            p.rot += p.vrot;
+            p.life -= 0.011;
+            if (p.life <= 0 || p.y > window.innerHeight + 40) {
+              particles.splice(i, 1);
+              continue;
+            }
+            if (p.isStar) {
+              drawStar(ctx, p.x, p.y, p.size, p.rot, p.color, p.life);
+            } else {
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.globalAlpha = Math.max(0, p.life);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size * 0.55, -p.size * 0.3, p.size * 1.1, p.size * 0.6);
+              ctx.restore();
+            }
+          }
+
+          fxRafId = requestAnimationFrame(tickFx);
+        }
+
+        // Carrier-lock waveform canvas
+        var waveStart = performance.now();
+        function drawWave(now) {
+          if (overlayEl.hidden) return;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var w = waveCanvas.clientWidth || 480;
+          var h = waveCanvas.clientHeight || 54;
+          if (waveCanvas.width !== Math.floor(w * dpr)) {
+            waveCanvas.width = Math.floor(w * dpr);
+            waveCanvas.height = Math.floor(h * dpr);
+          }
+          var ctx = waveCanvas.getContext('2d');
+          if (!ctx) return;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          var elapsed = reduced ? 1200 : now - waveStart;
+          var lockProgress = Math.min(1, elapsed / 950);
+          var noiseAmp = (1 - lockProgress) * 9;
+          var phase = (elapsed / 1000) * 4.2;
+
+          if (lockProgress >= 1 && waveSnrLabel.textContent !== 'SNR MAX · 已锁定') {
+            waveSnrLabel.textContent = 'SNR MAX · 已锁定';
+          }
+
+          // Center axis + 21 impulse markers
+          var midY = h / 2;
+          ctx.strokeStyle = '#D3ECFD';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(8, midY);
+          ctx.lineTo(w - 8, midY);
+          ctx.stroke();
+
+          for (var m = 0; m < 21; m++) {
+            var mx = 14 + (m / 20) * (w - 28);
+            ctx.fillStyle = m / 20 <= lockProgress ? '#2E9DF7' : '#B9DCF6';
+            ctx.fillRect(mx - 1, midY - 4, 2, 8);
+          }
+
+          // Carrier wave
+          ctx.beginPath();
+          for (var x = 8; x <= w - 8; x += 2) {
+            var norm = (x - 8) / (w - 16);
+            var env = Math.sin(norm * Math.PI);
+            var clean = Math.sin(norm * Math.PI * 6 - phase) * 14 * env;
+            var ripple = Math.sin(norm * 27 + phase * 3.1) * noiseAmp;
+            var y = midY + clean + ripple;
+            if (x === 8) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = lockProgress >= 1 ? '#157A66' : '#2E9DF7';
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+
+          if (!reduced) {
+            waveRafId = requestAnimationFrame(drawWave);
+          }
+        }
+
+        // Bind events
+        muteBtn.addEventListener('click', function () {
+          eggMuted = !eggMuted;
+          muteBtn.textContent = eggMuted ? '已静音' : '音效开';
+          if (eggMuted) stopAllAudio();
+        });
+
+        closeX.addEventListener('click', closeCelebration);
+        doneBtn.addEventListener('click', closeCelebration);
+
+        stampBtn.addEventListener('click', function () {
+          certCard.classList.add('is-stamped');
+          stampBtn.hidden = true;
+          sealBadge.hidden = false;
+          stampTitle.textContent = '已盖章签收 · 二十一日深耕完成';
+          stampDesc.textContent = '台灯已经转为暖光，祝你在期末与每一程信号传输中都保持好状态。';
+          playStampSound();
+          spawnBurst(56, true);
+        });
+
+        morseBtn.addEventListener('click', function () {
+          var willExpand = morseDecoded.hidden;
+          morseDecoded.hidden = !willExpand;
+          morseBtn.setAttribute('aria-expanded', willExpand ? 'true' : 'false');
+          morseHint.textContent = willExpand ? '收起密电' : '解码密电';
+          if (willExpand) {
+            playMorseSequence();
+          }
+        });
+
+        confettiBtn.addEventListener('click', function () {
+          playConfettiChime();
+          spawnBurst(48, true);
+        });
+
+        if (!reduced) {
+          spawnBurst(70, true);
+          fxRafId = requestAnimationFrame(tickFx);
+        }
+        waveRafId = requestAnimationFrame(drawWave);
+        playFanfare();
+
+        doneBtn.focus();
+      }
+
+      // Initial render
+      render();
+    })();
+  </script>
+</body>
+</html>
